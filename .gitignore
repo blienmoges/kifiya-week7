@@ -1,0 +1,16 @@
+# Data
+data/
+vector_store/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
