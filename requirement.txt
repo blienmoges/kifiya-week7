@@ -1,0 +1,9 @@
+pandas
+pyarrow
+numpy
+sentence-transformers
+faiss-cpu
+transformers
+torch
+accelerate
+gradio
