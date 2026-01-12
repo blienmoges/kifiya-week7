@@ -30,6 +30,7 @@ def format_sources(hits):
 
 def ask(question, top_k):
     question = (question or "").strip()
+    
     if not question:
         return "Please type a question.", "—"
 

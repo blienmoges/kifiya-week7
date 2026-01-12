@@ -15,6 +15,7 @@ Question: {question}
 Answer:
 """
 
+
 class RAGBot:
     def __init__(self, llm_name: str = "mistralai/Mistral-7B-Instruct-v0.2"):
         self.retriever = Retriever()
@@ -29,6 +30,12 @@ class RAGBot:
 
     def ask(self, question: str, top_k: int = 5):
         hits = self.retriever.search(question, top_k=top_k)
+        if not hits:
+            print (
+                "I couldn’t find relevant complaint data to answer this question. "
+                "Please try rephrasing or broadening your query.",
+                []
+            )
 
         # Build context with metadata to keep answers grounded
         context_blocks = []
@@ -49,3 +56,4 @@ class RAGBot:
         answer = out[len(prompt):].strip() if out.startswith(prompt) else out.strip()
 
         return answer, hits
+   
